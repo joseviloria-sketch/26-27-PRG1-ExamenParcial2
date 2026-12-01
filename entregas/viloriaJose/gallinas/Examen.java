@@ -1,3 +1,4 @@
+import java.util.Scanner;
 
 public class Examen {
     public static void main(String[] args) {
@@ -32,6 +33,7 @@ public class Examen {
 
         do {
             dibujarMapa(mundo, filaCampesino, columnaCampesino, MOSAICOS, PERSONAJE, gallinas);
+            mover(filaCampesino, columnaCampesino, mundo, estaJugando);
         } while (estaJugando);
 
     }
@@ -48,6 +50,32 @@ public class Examen {
                 }
             }
             System.out.println();
+        }
+    }
+
+    static void mover (int filaCampesino, int columnaCampesino, int[][] mundo, boolean estaJugando){
+        Scanner scanner = new Scanner(System.in);
+  
+        int filaOriginal = filaCampesino;
+        int columnaOriginal = columnaCampesino;
+        System.out.print("WASD > ");
+        String opcionDelUsuario = scanner.nextLine();
+
+        if (opcionDelUsuario.equalsIgnoreCase("w")) {
+            filaCampesino--;
+        } else if (opcionDelUsuario.equalsIgnoreCase("a")) {
+            columnaCampesino--;
+        } else if (opcionDelUsuario.equalsIgnoreCase("s")) {
+            filaCampesino++;
+        } else if (opcionDelUsuario.equalsIgnoreCase("d")) {
+            columnaCampesino++;
+        } else if (opcionDelUsuario.equalsIgnoreCase("q")) {
+            estaJugando = !estaJugando;
+        }
+
+        if (mundo[filaCampesino][columnaCampesino]%2!=0){
+            filaCampesino = filaOriginal;
+            columnaCampesino = columnaOriginal;
         }
     }
 
